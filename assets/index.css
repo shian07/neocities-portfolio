@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{margin:0;background:#160a1d url("assets/badges/tile-hearts.svg") repeat;color:#ffd6ec;font-family:"Trebuchet MS",sans-serif;text-align:center;padding:30px 16px;}
+h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(34px,7vw,66px);color:#ff4f9a;text-shadow:0 0 12px #ff4f9a,4px 4px 0 #2b2340;margin:0 0 6px;}
+p.lead{color:#c9a3c2;max-width:620px;margin:0 auto 26px;font-size:15px;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:1080px;margin:0 auto 28px;}
+.card{display:block;text-decoration:none;color:inherit;border:3px solid #ff4f9a;background:#260f31;box-shadow:5px 5px 0 #000;padding:0;transform:rotate(var(--t,0deg));transition:transform .15s;}
+.card:nth-child(even){--t:1deg;}
+.card:nth-child(odd){--t:-1deg;}
+.card:hover{transform:rotate(0) translateY(-5px);border-color:#ffd93d;}
+.preview{height:130px;position:relative;overflow:hidden;border-bottom:3px solid #ff4f9a;}
+.preview span{position:absolute;font-family:Impact,sans-serif;font-size:26px;left:50%;top:50%;transform:translate(-50%,-50%);text-shadow:2px 2px 0 #000;white-space:nowrap;}
+.card-info{padding:10px 12px;text-align:left;}
+.card-info b{display:block;color:#ffd93d;font-size:16px;margin-bottom:4px;}
+.card-info small{color:#c9a3c2;font-size:12px;line-height:1.4;display:block;}
+.footer{font-size:12px;color:#8a6a88;}
+.buttons img{margin:4px;height:31px;image-rendering:pixelated;}

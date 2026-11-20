@@ -1,0 +1,27 @@
+:root{
+ --bg:#08090d; --ink:#d8f8d8; --muted:#7fa07f; --accent:#4dff88; --accent2:#ff3ce0;
+ --panel-bg:#0d1016; --border:#2e5c3c; --radius:2px;
+ --font:"Courier New",Courier,monospace; --shadow:0 0 10px rgba(77,255,136,.18);
+}
+body{background:#08090d url("badges/tile-noise.svg") repeat;}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.28) 3px 4px);}
+.site-title{color:#4dff88;text-shadow:0 0 6px #4dff88;animation:glitch 3.2s infinite;}
+.site-title span{color:#ff3ce0;text-shadow:0 0 8px #ff3ce0;}
+@keyframes glitch{
+ 0%,92%,100%{transform:none;clip-path:none;}
+ 93%{transform:translate(-3px,1px);text-shadow:3px 0 #ff3ce0,-3px 0 #00e5ff;}
+ 95%{transform:translate(3px,-1px);text-shadow:-3px 0 #ff3ce0,3px 0 #00e5ff;}
+ 97%{transform:translate(-2px,0);}
+}
+.construction{border:2px solid #ff3ce0;color:#ff3ce0;background:#100810;font-family:"Courier New",monospace;animation:flicker 4s infinite;}
+@keyframes flicker{0%,96%,100%{opacity:1}97%{opacity:.35}98%{opacity:.9}}
+.marquee{background:#4dff88;color:#08110a;border:1px solid #4dff88;}
+.widget,.panel{border:1px solid #2e5c3c;}
+.widget h2,.panel h2{border-bottom:1px dashed #2e5c3c;color:#4dff88;}
+.media-card{background:#0a0d12;border:1px solid #2e5c3c;}
+.deco-a,.deco-b{font-size:48px;opacity:.6;}
+.deco-a{top:150px;left:-12px;transform:rotate(24deg);}
+.deco-b{bottom:160px;right:-12px;transform:rotate(-18deg);}
+.counter span{background:#000;color:#4dff88;border-color:#2e5c3c;}
+.blink{animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:.05}}

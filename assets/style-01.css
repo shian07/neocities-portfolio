@@ -1,0 +1,15 @@
+:root{
+ --bg:#fff5fa; --ink:#5b3a4d; --muted:#9b6b85; --accent:#ff6fa5; --accent2:#63cda8;
+ --panel-bg:#fffafc; --border:#f3b8d0; --radius:14px;
+ --font:"Comic Sans MS","Chalkboard SE",cursive; --shadow:3px 3px 0 #ffd6e7;
+}
+body{background:#fff5fa url("badges/tile-flowers.svg") repeat;}
+.site-title{text-shadow:3px 3px 0 #ffd6e7;}
+.site-title span{text-shadow:3px 3px 0 #d6f5e7;}
+.marquee{border-radius:20px;}
+.widget h2,.panel h2{border-bottom-style:dashed;}
+.media-card{background:#fff0f7;border-style:dashed;}
+.deco-a{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#ffd6e7 40%,transparent 42%);}
+.deco-b{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#d6f5e7 40%,transparent 42%);}
+.blink{animation:blink 1.1s steps(1) infinite;}
+@keyframes blink{50%{opacity:.15}}

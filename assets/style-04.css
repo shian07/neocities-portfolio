@@ -1,0 +1,18 @@
+:root{
+ --bg:#e8d5ae; --ink:#3a2a1a; --muted:#7a6246; --accent:#6a8f3c; --accent2:#b85a2a;
+ --panel-bg:#f7ecd2; --border:#9a7a4a; --radius:22px 8px 22px 8px;
+ --font:Georgia,"Palatino Linotype",serif; --shadow:3px 4px 0 rgba(90,60,25,.28);
+}
+body{background:#e8d5ae url("badges/tile-wood.svg") repeat;}
+.page{border-left:14px solid #6b4a2a;border-right:14px solid #6b4a2a;background:rgba(247,236,210,.55);}
+.site-title{color:#5a3b1e;text-shadow:2px 2px 0 #c9a86a;font-family:Georgia,serif;}
+.site-title span{color:#6a8f3c;text-shadow:2px 2px 0 #d8c9a0;}
+.construction{border-style:double;border-width:6px;background:#f7ecd2;color:#8a4a1a;}
+.widget,.panel{border-style:double;border-width:5px;}
+.widget h2,.panel h2{border-bottom:2px solid #9a7a4a;color:#6a8f3c;font-family:Georgia,serif;}
+.deco-a,.deco-b{font-size:54px;opacity:.7;}
+.deco-a{top:130px;left:-16px;transform:rotate(-15deg);}
+.deco-b{bottom:150px;right:-16px;transform:rotate(15deg);}
+.media-card{background:#fff8e6;}
+.blink{animation:blink 1.3s steps(1) infinite;}
+@keyframes blink{50%{opacity:.25}}

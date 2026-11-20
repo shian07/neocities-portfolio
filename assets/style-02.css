@@ -1,0 +1,20 @@
+:root{
+ --bg:#160a1d; --ink:#ffd6ec; --muted:#b98bb0; --accent:#ff4f9a; --accent2:#c08bff;
+ --panel-bg:#260f31; --border:#ff4f9a; --radius:4px;
+ --font:"Trebuchet MS","Comic Sans MS",cursive; --shadow:0 0 14px rgba(255,79,154,.45);
+}
+body{background:#160a1d url("badges/tile-hearts.svg") repeat;}
+.site-title{color:#ff4f9a;text-shadow:0 0 8px #ff4f9a,0 0 20px #ff4f9a;}
+.site-title span{color:#c08bff;text-shadow:0 0 10px #c08bff;}
+.widget,.panel{background:rgba(38,15,49,.92);}
+.widget h2,.panel h2{border-bottom-color:#7a2c5b;}
+.panel a{text-shadow:0 0 6px #ff4f9a;}
+.deco-a,.deco-b{font-size:60px;opacity:.5;animation:float 4s ease-in-out infinite alternate;}
+.deco-a{content:"♥";top:120px;left:-10px;}
+.deco-b{content:"♠";bottom:120px;right:-10px;animation-delay:-2s;}
+@keyframes float{to{transform:translateY(-18px) rotate(12deg)}}
+.sparkle{position:absolute;color:#ffb3d9;font-size:18px;animation:twinkle 1.8s infinite alternate;}
+@keyframes twinkle{to{opacity:.1;transform:scale(.6)}}
+.blink{animation:blink .8s steps(1) infinite;}
+@keyframes blink{50%{opacity:.1}}
+.counter span{background:#0a0410;color:#ff4f9a;border-color:#ff4f9a;}
