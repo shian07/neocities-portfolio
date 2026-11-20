@@ -3,53 +3,23 @@
 
   var LS = window.localStorage;
 
-  /* ---- visitor counter ---- */
-  var counter = document.getElementById("counter");
-  if (counter) {
+  var count = document.getElementById("visitorCount");
+  if (count) {
     var n = parseInt(LS.getItem("mori-visits") || "0", 10);
     n = isNaN(n) ? 0 : n + 1;
     LS.setItem("mori-visits", String(n));
-    var digits = String(n).padStart(6, "0").slice(-6).split("");
-    counter.innerHTML = "";
-    digits.forEach(function (d) {
-      var s = document.createElement("span");
-      s.textContent = d;
-      counter.appendChild(s);
-    });
+    count.textContent = String(n).padStart(6, "0");
   }
 
-  /* ---- guestbook ---- */
   var seed = [
-    { name: "pixelwitch", msg: "your site made my whole day better ♡ thanks for the blinkies!!", date: "2026-11-14" },
-    { name: "anon @ 3am", msg: "the moth field guide section. i have that same book. we are the same person.", date: "2026-11-09" },
-    { name: "crt_ghost", msg: "signed the book, stole a button, left peacefully", date: "2026-10-28" },
-    { name: "moss", msg: "stardew mention!! 400 hours is nothing, i have 900. send help.", date: "2026-10-02" }
+    { name: "pixelwitch", msg: "Your site made my whole day better. Thanks for the blinkies.", date: "2026-11-14" },
+    { name: "Anonymous at 3am", msg: "The moth field guide section. I have that same book. We are the same person.", date: "2026-11-09" },
+    { name: "crt_ghost", msg: "Signed the book, borrowed a button, left peacefully.", date: "2026-10-28" }
   ];
+
   var form = document.getElementById("gbForm");
   var list = document.getElementById("gbEntries");
-  var stored;
-
-  function renderEntries() {
-    if (!list) return;
-    list.innerHTML = "";
-    stored.concat(seed).forEach(function (e) {
-      var div = document.createElement("div");
-      div.className = "gb-entry";
-      var meta = document.createElement("span");
-      meta.className = "gb-meta";
-      meta.textContent = e.date + " wrote ";
-      var name = document.createElement("span");
-      name.className = "gb-name";
-      name.textContent = e.name;
-      meta.appendChild(name);
-      var msg = document.createElement("div");
-      msg.textContent = e.msg;
-      div.appendChild(meta);
-      div.appendChild(msg);
-      list.appendChild(div);
-    });
-  }
-
+  var stored = [];
   try {
     stored = JSON.parse(LS.getItem("mori-guestbook") || "[]");
     if (!Array.isArray(stored)) stored = [];
@@ -57,73 +27,70 @@
     stored = [];
   }
 
+  function render() {
+    if (!list) return;
+    list.innerHTML = "";
+    stored.concat(seed).forEach(function (entry) {
+      var li = document.createElement("li");
+      var icon = document.createElement("img");
+      icon.src = "assets/badges/stamp-star.svg";
+      icon.alt = "";
+      icon.width = 40;
+      icon.height = 40;
+      li.appendChild(icon);
+      var meta = document.createElement("span");
+      meta.className = "gb-meta";
+      meta.textContent = entry.date + " — ";
+      var name = document.createElement("strong");
+      name.textContent = entry.name;
+      meta.appendChild(name);
+      var msg = document.createElement("span");
+      msg.textContent = entry.msg;
+      var body = document.createElement("div");
+      body.className = "gb-body";
+      body.appendChild(meta);
+      body.appendChild(msg);
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+  }
+
   if (form && list) {
-    renderEntries();
+    render();
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var name = form.elements.name.value.trim() || "anonymous";
+      var name = form.elements.name.value.trim() || "Anonymous";
       var msg = form.elements.msg.value.trim();
-      if (!msg) return;
-      var entry = {
+      if (!msg) {
+        form.elements.msg.focus();
+        return;
+      }
+      stored.unshift({
         name: name.slice(0, 40),
         msg: msg.slice(0, 280),
         date: new Date().toISOString().slice(0, 10)
-      };
-      stored.unshift(entry);
+      });
       LS.setItem("mori-guestbook", JSON.stringify(stored.slice(0, 30)));
       form.reset();
-      renderEntries();
+      render();
       list.scrollTop = 0;
+      var status = form.querySelector("[data-form-status]");
+      if (status) status.textContent = "Saved in this browser. Thanks for visiting.";
     });
   }
 
-  /* ---- calm mode ---- */
-  var calmBtn = document.getElementById("calmToggle");
-  if (calmBtn) {
-    var calm = LS.getItem("mori-calm") === "1";
-    function applyCalm() {
-      document.body.classList.toggle("calm", calm);
-      calmBtn.setAttribute("aria-pressed", calm ? "true" : "false");
-      calmBtn.textContent = calm ? "☀ calm mode: on" : "◐ calm mode";
-    }
-    applyCalm();
-    calmBtn.addEventListener("click", function () {
-      calm = !calm;
-      LS.setItem("mori-calm", calm ? "1" : "0");
-      applyCalm();
-    });
-  }
-
-  /* ---- custom cursor (pointer devices only) ---- */
-  var cursor = document.getElementById("cursor");
-  if (cursor && window.matchMedia("(pointer: fine)").matches) {
-    document.body.classList.add("has-cursor");
-    var x = 0, y = 0, cx = 0, cy = 0;
-    document.addEventListener("mousemove", function (ev) {
-      x = ev.clientX;
-      y = ev.clientY;
-    });
-    (function follow() {
-      cx += (x - cx) * 0.25;
-      cy += (y - cy) * 0.25;
-      cursor.style.transform = "translate(" + (cx - 7) + "px," + (cy - 7) + "px)";
-      requestAnimationFrame(follow);
-    })();
-  }
-
-  /* ---- rotate the fake "now playing" line ---- */
   var tracks = [
-    "Slowdive — When the Sun Hits",
-    "C418 — Sweden",
-    "Japanese Breakfast — Kokomo, IN",
-    "Board of Canada — A Room With No Door",
-    "a chiptune i made in 2003 (4 chords, 11 tracks)"
+    "Slowdive, When the Sun Hits.",
+    "C418, Sweden.",
+    "Japanese Breakfast, Kokomo, IN.",
+    "Board of Canada, A Room With No Door.",
+    "A chiptune I made at thirteen, four chords and eleven tracks."
   ];
-  var npNodes = document.querySelectorAll(".js-track");
-  if (npNodes.length) {
+  var nodes = document.querySelectorAll(".js-track");
+  if (nodes.length) {
     var i = Math.floor(Math.random() * tracks.length);
     function setTrack() {
-      Array.prototype.forEach.call(npNodes, function (node) {
+      Array.prototype.forEach.call(nodes, function (node) {
         node.textContent = tracks[i];
       });
     }

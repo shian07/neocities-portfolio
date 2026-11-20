@@ -1,0 +1,34 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f123899189-960.webp",
+   "files": [
+    "photo-f123899189-500.webp",
+    "photo-f123899189-960.webp"
+   ],
+   "id": "f123899189",
+   "alt": "Bookshelf of Sanko Library 1",
+   "by": "Eugene Ormandy",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bookshelf_of_Sanko_Library_1.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f154050195.webp",
+   "files": [
+    "photo-f154050195-500.webp",
+    "photo-f154050195-960.webp",
+    "photo-f154050195.webp"
+   ],
+   "id": "f154050195",
+   "alt": "02024 1054 Vinyl records in Bielsko-Biała",
+   "by": "Silar",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:02024_1054_Vinyl_records_in_Bielsko-Bia%C5%82a.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
